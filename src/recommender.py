@@ -46,6 +46,40 @@ def _minmax(s):
     return (s - s.min()) / rng if rng else s * 0
 
 
+def analyze_tradeoffs(config, weights, df):
+
+    feature_scores = {}
+
+    for feature in weights:
+        min_value = df[feature].min()
+        max_value = df[feature].max()
+
+        if max_value == min_value:
+            normalized = 0.0
+        else:
+            normalized = (
+                (config[feature] - min_value)
+                / (max_value - min_value)
+            )
+
+        feature_scores[feature] = float(normalized)
+
+    strongest = max(feature_scores, key=feature_scores.get)
+    weakest = min(feature_scores, key=feature_scores.get)
+
+    return {
+        "strongest_feature": strongest,
+        "strongest_score": round(feature_scores[strongest] * 100, 1),
+        "weakest_feature": weakest,
+        "weakest_score": round(feature_scores[weakest] * 100, 1),
+        "feature_scores": {
+            feature: round(score * 100, 1)
+            for feature, score in feature_scores.items()
+        },
+    }
+
+
+
 def recommend(df, model_bundle, budget_inr, usage, priority=None, top_n=3):
     usage = usage.lower()
     if usage not in PROFILES:
