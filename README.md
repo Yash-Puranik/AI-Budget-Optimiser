@@ -1,5 +1,5 @@
 # AI-Based Mobile Specification & Budget Optimizer
-Group 10, IT-F, Vishwakarma Institute of Technology, Pune - Guide: Prof. Anuja Garande
+
 
 Predicts a phone's price category (0-3) from hardware specs using a Decision
 Tree (primary) and KNN (comparison), then recommends specifications from the
